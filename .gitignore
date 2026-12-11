@@ -1,0 +1,33 @@
+# eclipse
+bin
+*.launch
+.settings
+.metadata
+.classpath
+.project
+
+# idea
+out
+*.ipr
+*.iws
+*.iml
+.idea/*
+!.idea/scopes
+
+# gradle
+build
+.gradle
+
+# other
+eclipse
+run
+runs
+
+# Fabric API extracted jars (loaded by Loom, not by us)
+/META-INF/
+
+# datagen cache
+Common/src/generated/resources/.cache/
+
+# dev notes
+AGENTS.md

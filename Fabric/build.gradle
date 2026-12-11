@@ -1,0 +1,115 @@
+plugins {
+    id 'fabric-loom' version '1.19-SNAPSHOT'
+}
+
+base {
+    archivesName = "${mod_id}-${minecraft_version}-fabric"
+}
+
+fabricApi {
+    configureDataGeneration {
+        outputDirectory.set(file('../Common/src/generated/resources'))
+    }
+}
+
+repositories {
+    maven {
+        name = 'ParchmentMC'
+        url = 'https://maven.parchmentmc.org'
+    }
+    maven {
+        name = 'TerraformersMC'
+        url = "https://maven.terraformersmc.com/releases/"
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+
+    mappings loom.layered() {
+        officialMojangMappings()
+        parchment("org.parchmentmc.data:parchment-${minecraft_version}:${parchment_version}@zip")
+    }
+
+    modImplementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
+
+    modRuntimeOnly("com.terraformersmc:modmenu:${modmenu_version}") {
+        exclude(module: "fabric-api")
+    }
+    modRuntimeOnly("curse.maven:jade-324717:${jade_fabric}")
+    modRuntimeOnly("curse.maven:mezzconfig-1689768:${mezzconfig_fabric}")
+    modRuntimeOnly("mezz.jei:jei-${minecraft_version}-fabric:${jei_version}")
+}
+
+loom {
+    accessWidenerPath.set(file('../Common/src/main/resources/bettermaterials.accesswidener'))
+
+    mixin {
+        defaultRefmapName.set("${mod_id}.refmap.json")
+        useLegacyMixinAp.set(true)
+    }
+
+    runs {
+        client {
+            client()
+            getDisplayName().set("Client")
+            getGenerateRunConfig().set(true)
+            getRunDirectory().set(getProject().file("run"))
+        }
+        server {
+            server()
+            getDisplayName().set("Server")
+            getGenerateRunConfig().set(true)
+            getRunDirectory().set(getProject().file("run"))
+        }
+    }
+}
+
+sourceSets {
+    main {
+        java { srcDir '../Common/src/main/java' }
+        resources {
+            srcDir '../Common/src/main/resources'
+        }
+    }
+}
+
+sourceSets.main.resources.exclude '.cache/**'
+
+tasks.withType(JavaExec).configureEach {
+    javaLauncher.set(javaToolchains.launcherFor {
+        languageVersion = JavaLanguageVersion.of(17)
+    })
+}
+
+def fabricLibs = rootProject.layout.buildDirectory.dir("libs/fabric")
+def commonLibs = rootProject.layout.buildDirectory.dir("libs/common")
+
+remapJar {
+    destinationDirectory.set(fabricLibs)
+}
+tasks.register('fabricSourcesJar', Jar) {
+    archiveBaseName = "${mod_id}-${minecraft_version}-fabric"
+    archiveClassifier = 'sources'
+    destinationDirectory.set(fabricLibs)
+    from sourceSets.main.allSource
+}
+
+tasks.register('commonJar', Jar) {
+    archiveBaseName = "${mod_id}-${minecraft_version}-common"
+    destinationDirectory.set(commonLibs)
+    from(sourceSets.main.output) {
+        include 'darkorg/bettermaterials/common/**'
+    }
+}
+tasks.register('commonSourcesJar', Jar) {
+    archiveBaseName = "${mod_id}-${minecraft_version}-common"
+    archiveClassifier = 'sources'
+    destinationDirectory.set(commonLibs)
+    from fileTree('../Common/src/main/java')
+}
+
+tasks.named('assemble') {
+    dependsOn 'fabricSourcesJar', 'commonJar', 'commonSourcesJar'
+}

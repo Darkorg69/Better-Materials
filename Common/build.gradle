@@ -1,0 +1,8 @@
+// Common is intentionally NOT a Gradle subproject (see settings.gradle).
+// Its sources are compiled directly into Fabric and Forge, so it needs no plugin or Minecraft dependency.
+plugins {
+    id 'java'
+}
+
+tasks.named('compileJava') { enabled = false }
+tasks.named('jar') { enabled = false }
