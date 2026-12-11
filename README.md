@@ -6,7 +6,7 @@
 
 [![GitHub License](https://img.shields.io/github/license/darkorg69/better-materials)](https://github.com/Darkorg69/Better-Materials?tab=MIT-1-ov-file)
 
-[![CurseForge](https://img.shields.io/badge/CurseForge-Better%20Materials-F16436?logo=curseforge)](https://www.curseforge.com/minecraft/mc-mods/better-materials)
+[![CurseForge Downloads](https://img.shields.io/curseforge/dt/549505?logo=curseforge)](https://www.curseforge.com/minecraft/mc-mods/bettermaterials)
 [![Modrinth Downloads](https://img.shields.io/modrinth/dt/better-materials?logo=modrinth)](https://modrinth.com/mod/better-materials)
 
 A Minecraft mod that expands on the vanilla game by making materials more useful and realistic.
