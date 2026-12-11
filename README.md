@@ -31,13 +31,23 @@ It also adds storage blocks for **charcoal** and **flint**.
 
 ## 🛠 Tool Tiers
 
-| Tier | Harvest Level | Durability | Mining Speed | Attack Damage | Enchantability | Repair |
-|---|---|---|---|---|---|---|
-| Bone | Wood | 59 | 2.0 | 0.0 | 15 | Bone |
-| Flint | Stone | 131 | 4.0 | 1.0 | 5 | Flint |
-| Copper | Stone | 191 | 5.0 | 1.5 | 12 | Copper Ingot |
-| Emerald | Iron | 521 | 7.0 | 2.5 | 8 | Emerald |
-| Amethyst | Diamond | 781 | 9.0 | 2.5 | 15 | Amethyst Shard |
+| Tier | Harvest Level | Durability | Mining Speed | Enchantability | Repair |
+|---|---|---|---|---|---|
+| Bone | Wood | 59 | 2.0 | 15 | Bone |
+| Flint | Stone | 131 | 4.0 | 5 | Flint |
+| Copper | Stone | 191 | 5.0 | 12 | Copper Ingot |
+| Emerald | Iron | 521 | 7.0 | 8 | Emerald |
+| Amethyst | Diamond | 781 | 9.0 | 15 | Amethyst Shard |
+
+Actual attack damage includes the player's 1 base attack damage:
+
+| Tier | Sword | Axe | Pickaxe | Shovel | Hoe |
+|---|---|---|---|---|---|
+| Bone | 4.0 | 7.0 | 2.0 | 2.5 | 1.0 |
+| Flint | 5.0 | 8.0 | 3.0 | 3.5 | 1.0 |
+| Copper | 5.5 | 8.5 | 3.5 | 4.0 | 1.5 |
+| Emerald | 6.5 | 9.0 | 4.5 | 5.0 | 1.5 |
+| Amethyst | 6.5 | 8.5 | 4.5 | 5.0 | 0.5 |
 
 Bone and flint tools are added as a relistic alternative to wooden and stone tools. 
 
