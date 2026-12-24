@@ -1,6 +1,8 @@
 package darkorg.bettermaterials.common.platform.services;
 
+import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 
@@ -16,4 +18,6 @@ public interface IRegistryHelper {
     <T extends Block> Supplier<T> registerBlockWithBlockItem(ResourceLocation pResourceLocation, Supplier<T> pBlock);
 
     <T extends Block> Supplier<T> registerBlockWithBlockItem(ResourceLocation pResourceLocation, Supplier<T> pBlock, Item.Properties pProperties);
+
+    Holder<ArmorMaterial> registerArmorMaterial(ResourceLocation pResourceLocation, Supplier<ArmorMaterial> pArmorMaterial);
 }

@@ -24,7 +24,7 @@ public class BetterMaterialsFabricDataGenerator implements DataGeneratorEntrypoi
         //Server data
         ModBlockLootTableProvider modBlockLootTableProvider = pack.addProvider(ModBlockLootTableProvider::new);
         ModBlockTagProvider modBlockTagProvider = pack.addProvider(ModBlockTagProvider::new);
-        ModItemTagProvider modItemTagProvider = pack.addProvider((pFabricDataOutput, pCompletableFuture) -> new ModItemTagProvider(pFabricDataOutput, pCompletableFuture, modBlockTagProvider));
+        ModItemTagProvider modItemTagProvider = pack.addProvider((pFabricDataOutput, pLookupProvider) -> new ModItemTagProvider(pFabricDataOutput, pLookupProvider, modBlockTagProvider));
         ModRecipeProvider modRecipeProvider = pack.addProvider(ModRecipeProvider::new);
     }
 }

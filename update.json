@@ -4,8 +4,13 @@
     "1.0.0": "Initial release.",
     "1.1.0": "Fixed the flint and charcoal storage block recipes so they no longer conflict with other mods' flint or charcoal recipes. Fixed creative tab ordering to follow the material progression. Added the built-in update checker."
   },
+  "1.21.1": {
+    "26.1": "Initial 1.21.1 release for Fabric and NeoForge. Requires Light Config 26.1 or later."
+  },
   "promos": {
     "1.20.1-latest": "1.1.0",
-    "1.20.1-recommended": "1.1.0"
+    "1.20.1-recommended": "1.1.0",
+    "1.21.1-latest": "26.1",
+    "1.21.1-recommended": "26.1"
   }
 }

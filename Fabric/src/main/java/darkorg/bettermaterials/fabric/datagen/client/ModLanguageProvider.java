@@ -4,14 +4,17 @@ import darkorg.bettermaterials.common.registry.BetterMaterialsBlocks;
 import darkorg.bettermaterials.common.registry.BetterMaterialsItems;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
+import net.minecraft.core.HolderLookup;
+
+import java.util.concurrent.CompletableFuture;
 
 public class ModLanguageProvider extends FabricLanguageProvider {
-    public ModLanguageProvider(FabricDataOutput pOutput) {
-        super(pOutput);
+    public ModLanguageProvider(FabricDataOutput pOutput, CompletableFuture<HolderLookup.Provider> pRegistryLookup) {
+        super(pOutput, pRegistryLookup);
     }
 
     @Override
-    public void generateTranslations(TranslationBuilder pBuilder) {
+    public void generateTranslations(HolderLookup.Provider pRegistryLookup, TranslationBuilder pBuilder) {
         pBuilder.add(BetterMaterialsBlocks.FLINT_BLOCK.get(), "Block of Flint");
         pBuilder.add(BetterMaterialsBlocks.CHARCOAL_BLOCK.get(), "Block of Charcoal");
         pBuilder.add(BetterMaterialsItems.BONE_SWORD.get(), "Bone Sword");

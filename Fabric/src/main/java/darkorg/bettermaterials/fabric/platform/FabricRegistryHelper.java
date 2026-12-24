@@ -2,9 +2,11 @@ package darkorg.bettermaterials.fabric.platform;
 
 import darkorg.bettermaterials.common.platform.services.IRegistryHelper;
 import darkorg.bettermaterials.common.registry.BetterMaterialsRegistries;
+import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
@@ -39,5 +41,10 @@ public final class FabricRegistryHelper implements IRegistryHelper {
         Supplier<T> toReturn = this.registerBlock(pResourceLocation, pBlock);
         this.registerItem(pResourceLocation, () -> new BlockItem(toReturn.get(), pProperties));
         return toReturn;
+    }
+
+    @Override
+    public Holder<ArmorMaterial> registerArmorMaterial(ResourceLocation pResourceLocation, Supplier<ArmorMaterial> pArmorMaterial) {
+        return Registry.registerForHolder(BuiltInRegistries.ARMOR_MATERIAL, pResourceLocation, pArmorMaterial.get());
     }
 }

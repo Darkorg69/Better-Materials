@@ -22,6 +22,7 @@ public class ModBlockTagProvider extends FabricTagProvider.BlockTagProvider {
         getOrCreateTagBuilder(BetterMaterialsTags.Blocks.STORAGE_BLOCKS_FLINT).add(BetterMaterialsBlocks.FLINT_BLOCK.get());
         getOrCreateTagBuilder(BetterMaterialsTags.Blocks.STORAGE_BLOCKS_CHARCOAL).add(BetterMaterialsBlocks.CHARCOAL_BLOCK.get());
         getOrCreateTagBuilder(BlockTags.MINEABLE_WITH_PICKAXE).add(BetterMaterialsBlocks.FLINT_BLOCK.get()).add(BetterMaterialsBlocks.CHARCOAL_BLOCK.get());
-        getOrCreateTagBuilder(TagKey.create(Registries.BLOCK, new ResourceLocation("forge", "storage_blocks"))).addTag(BetterMaterialsTags.Blocks.STORAGE_BLOCKS_FLINT).addTag(BetterMaterialsTags.Blocks.STORAGE_BLOCKS_CHARCOAL);
+        // 1.21.1 uses the loader-neutral "c" conventional tags instead of Forge's "forge" namespace.
+        getOrCreateTagBuilder(TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("c", "storage_blocks"))).addTag(BetterMaterialsTags.Blocks.STORAGE_BLOCKS_FLINT).addTag(BetterMaterialsTags.Blocks.STORAGE_BLOCKS_CHARCOAL);
     }
 }
